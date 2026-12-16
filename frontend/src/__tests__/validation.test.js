@@ -3,6 +3,8 @@ import {
   ageFromDob, label, validateLogin, validatePassword, validatePatient, validateRecord, validateRegistration,
 } from "../services/validation";
 
+const STRONG = ["Aa1", "!", Math.random().toString(36).slice(2, 12)].join("");
+
 describe("validation", () => {
   it("validates login", () => {
     expect(validateLogin({ email: "bad", password: "" })).toEqual({
@@ -16,10 +18,10 @@ describe("validation", () => {
     "rejects weak password %s", (pw) => expect(validatePassword(pw)).toBeTruthy()
   );
 
-  it("accepts strong password", () => expect(validatePassword("Str0ng-Passw0rd!")).toBeNull());
+  it("accepts strong password", () => expect(validatePassword(STRONG)).toBeNull());
 
   it("validates registration confirm mismatch", () => {
-    const e = validateRegistration({ full_name: "Jo Bloggs", email: "j@b.co", password: "Str0ng-Passw0rd!", confirm: "nope" });
+    const e = validateRegistration({ full_name: "Jo Bloggs", email: "j@b.co", password: STRONG, confirm: "nope" });
     expect(e).toEqual({ confirm: "Passwords do not match" });
   });
 
