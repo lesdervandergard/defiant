@@ -39,7 +39,7 @@ docker compose up --build
 ```
 
 Open <http://localhost:8080>. API docs (development only): <http://localhost:8000/docs>.
-With `SEED_DEMO_DATA=true` these synthetic accounts exist (password `Defiant-Demo-2026!`):
+With `SEED_DEMO_DATA=true` these synthetic accounts exist (password taken from the `DEMO_PASSWORD` env var; random if unset):
 
 | Email | Role |
 |---|---|

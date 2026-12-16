@@ -1,4 +1,5 @@
 import os
+import secrets
 import tempfile
 
 _tmp = tempfile.mkdtemp()
@@ -15,7 +16,7 @@ from app.main import app  # noqa: E402
 from app.models import Role  # noqa: E402
 from app.services.core import create_user  # noqa: E402
 
-PASSWORD = "Str0ng-Passw0rd!"
+PASSWORD = f"Aa1!{secrets.token_urlsafe(12)}"
 
 
 @pytest.fixture(autouse=True)

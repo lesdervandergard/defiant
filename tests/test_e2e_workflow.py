@@ -1,7 +1,7 @@
 """End-to-end workflow against a running DEFIANT API.
 
 Run the API with SEED_DEMO_DATA=true, then:
-    BASE_URL=http://localhost:8000 pytest tests/
+    DEMO_PASSWORD=<seed password> BASE_URL=http://localhost:8000 pytest tests/
 """
 import io
 import os
@@ -10,7 +10,7 @@ import httpx
 import pytest
 
 BASE = os.getenv("BASE_URL", "http://localhost:8000") + "/api"
-DEMO_PASSWORD = "Defiant-Demo-2026!"
+DEMO_PASSWORD = os.getenv("DEMO_PASSWORD", "")
 
 
 def _reachable() -> bool:

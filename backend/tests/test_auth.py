@@ -70,10 +70,13 @@ def test_deactivated_user_token_rejected(client, admin, user):
     assert client.get("/api/auth/me", headers=user).status_code == 401
 
 
+NEW_PASSWORD = PASSWORD + "x"
+
+
 def test_profile_password_change_requires_current(client, user):
-    r = client.patch("/api/auth/me", json={"password": "N3w-Passw0rd!!", "current_password": "nope"}, headers=user)
+    r = client.patch("/api/auth/me", json={"password": NEW_PASSWORD, "current_password": "nope"}, headers=user)
     assert r.status_code == 400
-    r = client.patch("/api/auth/me", json={"password": "N3w-Passw0rd!!", "current_password": PASSWORD}, headers=user)
+    r = client.patch("/api/auth/me", json={"password": NEW_PASSWORD, "current_password": PASSWORD}, headers=user)
     assert r.status_code == 200
 
 

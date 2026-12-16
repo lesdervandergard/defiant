@@ -1,5 +1,7 @@
 """Synthetic demo data. No real patient information is ever used."""
+import os
 import random
+import secrets
 from datetime import date, datetime, timedelta, timezone
 
 from sqlalchemy.orm import Session
@@ -21,7 +23,7 @@ TITLES = {
     RecordCategory.procedure: ["Blood draw", "ECG", "Minor wound care"],
 }
 
-DEMO_PASSWORD = "Defiant-Demo-2026!"
+DEMO_PASSWORD = os.environ.get("DEMO_PASSWORD") or f"Aa1!{secrets.token_urlsafe(12)}"
 
 
 def seed(db: Session, patients: int = 60) -> None:
